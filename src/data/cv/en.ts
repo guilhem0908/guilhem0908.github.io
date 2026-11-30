@@ -46,12 +46,12 @@ const en: CvContent = {
     {
       title: 'Diplôme d’ingénieur — Robotic & Interactive Systems (SRI)',
       when: '2024 – June 2027',
-      org: 'UPSSITECH, University of Toulouse (Master’s level, CTI/EUR-ACE), taught with LAAS-CNRS & IRIT researchers.',
+      org: 'UPSSITECH, University of Toulouse (Master’s, CTI/EUR-ACE), LAAS-CNRS & IRIT.',
     },
     {
       title: 'Integrated Preparatory Cycle (CUPGE)',
       when: '2022 – 2024',
-      org: 'UPSSITECH, University of Toulouse — Mathematics, Physics, Computer Science.',
+      org: 'UPSSITECH, University of Toulouse — Maths, Physics, Computer Science.',
     },
   ],
 
@@ -59,12 +59,11 @@ const en: CvContent = {
     {
       title: 'Computer Vision Research Intern',
       when: 'April – August 2026',
-      org: 'AIRC — Computer Vision Research Team, AIST, Tsukuba, Japan (in English, 29-page report).',
+      org: 'AIRC — Computer Vision Research Team, AIST, Tsukuba, Japan (English).',
       bullets: [
-        'ArtiFixer-360: pinhole video to 360° pipeline (COLMAP, 3DGRUT, world-locked 14-view 110° rig, depth/occlusion sync on 14B video diffusion, geometry-locked distillation) on ABCI 4-GPU HPC (PBS/Singularity); +23,602 lines, 119 tests.',
-        'Lowered cross-view depth-overlap MAE by 27% before distillation (0.0340 to 0.0247) and temporal warp MAE from 0.037 to 0.020 (117-frame reference run); 154-frame gate diagnostics guided a geometry-first redesign.',
-        'Simulation & ROS 2: DISCOVERSE/MuJoCo 5 cm occupancy, A* & 4096×2048 panoramas (nav_3dgs_pano); 4-node ROS 2 Humble Kachaka interface with 20 Hz dead-man timer & gRPC wrapper (inference decoupled on main).',
-        'SVLR (CNRS-AIST JRL): contributed to experimental benchmarks on a real Franka Panda arm (memory-based block manipulation and previously-seen object recognition).',
+        'ArtiFixer-360: 14-view 3DGS-to-360° video diffusion pipeline on ABCI HPC (4 GPU, PBS/Singularity); -27% depth MAE (0.0340 to 0.0247), 119 tests.',
+        'Simulation & ROS 2: DISCOVERSE/MuJoCo 360° (A*, 4K panoramas) and 4-node ROS 2 Humble Kachaka interface (20 Hz watchdog, gRPC).',
+        'SVLR benchmarks (CNRS-AIST JRL): visual block manipulation and object recognition on a real Franka Panda arm.',
       ],
       links: [
         { label: 'artifixer-360-pipeline', href: repos['artifixer-360-pipeline'] },
@@ -79,9 +78,9 @@ const en: CvContent = {
       title: 'PGE Usine 4.0 — Salle 315 MFJA Collaborative Cell',
       when: '2026 – 2027',
       tag: 'In progress',
-      org: 'UPSSITECH 5A capstone industrial project.',
       bullets: [
-        'ROS 2 Jazzy + Gazebo Harmonic digital twin & supervision: PlanSys2/PDDL L1 orchestrator, ISO/TS 15066 safety & cascaded e-stop, Yaskawa HC10/HC10DT (ros2_control), Stäubli TX2-60L, TIAGo, Montrac, ZED 2 (RGB-D, OpenCV), React/TS HMI (ws://:9090).',
+        'ROS 2 Jazzy / Gazebo Harmonic digital twin: PlanSys2 (PDDL) L1 orchestrator and ISO/TS 15066 collaborative safety.',
+        'Control of Yaskawa HC10, Stäubli TX2-60L, TIAGo, Montrac; ZED 2 perception (OpenCV) and React/TS HMI (ws://:9090).',
       ],
       links: [
         { label: '5A-SRI-PGE-USINE4-0-2026/bis', href: repos['usine40-bis'] },
@@ -92,8 +91,8 @@ const en: CvContent = {
       title: 'TLSe Racing — Formula Student Driverless',
       when: '2025 – 2026',
       bullets: [
-        'Built Path Planning Studio (React, Three.js / R3F, Cloud Run): 3D kinematic simulator with RRT*, QP minimum-curvature, Laplacian smoothing, hybrid RRT* + QP, and live G-G telemetry.',
-        'Built the 2D Pygame simulator, FOV sensor model, CSV cone loader, closed-loop benchmark, and contributed to PyTorch cone detection and ROS/Python/C++ control & vision modules.',
+        'Path Planning Studio (React, Three.js / R3F, Cloud Run): 3D simulator with RRT*, QP, Laplacian, hybrid RRT* + QP & G-G telemetry.',
+        '2D Pygame closed-loop simulator (FOV sensor, CSV tracks), PyTorch cone detection and ROS / Python / C++ modules.',
       ],
       links: [
         { label: 'Path-Planning-Studio', href: repos['Path-Planning-Studio'] },
@@ -105,7 +104,7 @@ const en: CvContent = {
       title: 'Hackathon Gendarmerie nationale — Division Drone',
       when: '2026',
       bullets: [
-        '1st place inter-schools ahead of INSA, ENSEEIHT, ENAC — multi-drone mission planning and operational coordination engines (React 19, TypeScript, Leaflet, IGN, Open-Meteo).',
+        '1st place inter-schools (ahead of INSA, ENSEEIHT, ENAC): multi-drone planning and coordination (React 19, TS, Leaflet, IGN).',
       ],
       links: [{ label: 'hackathon-gendarmerie-drones', href: repos['hackathon-drones'] }],
     },
@@ -113,7 +112,8 @@ const en: CvContent = {
       title: 'Projet Fil Rouge — Autonomous Mobile Robot',
       when: '2024 – 2025',
       bullets: [
-        'Team of 6 (Arduino, Raspberry Pi, RPLiDAR ICP, voice, ball tracking): Web Bluetooth SPA HMI, MJPEG camera stream, ball-centring control, voice timing (PFR2), plus pure C11 colour-ball detector (PFR).',
+        'Web Bluetooth SPA HMI, Raspberry Pi MJPEG stream, visual ball-centring and voice sequencing (team of 6, PFR2).',
+        'Pure C11 colour-ball detector (no OpenCV): RGB thresholding and connected components (PFR).',
       ],
       links: [
         { label: 'PFR2', href: repos.PFR2 },

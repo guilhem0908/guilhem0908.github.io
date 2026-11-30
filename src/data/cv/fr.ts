@@ -47,12 +47,12 @@ const fr: CvContent = {
     {
       title: 'Diplôme d’ingénieur — Systèmes Robotiques et Interactifs (SRI)',
       when: '2024 – juin 2027',
-      org: 'UPSSITECH, Université de Toulouse (niveau Master 2, CTI/EUR-ACE), enseigné avec des chercheurs du LAAS-CNRS et de l’IRIT.',
+      org: 'UPSSITECH, Université de Toulouse (Master 2, CTI/EUR-ACE), LAAS-CNRS & IRIT.',
     },
     {
       title: 'Cycle préparatoire intégré (CUPGE)',
       when: '2022 – 2024',
-      org: 'UPSSITECH, Université de Toulouse — Mathématiques, Physique, Informatique.',
+      org: 'UPSSITECH, Université de Toulouse — Maths, Physique, Informatique.',
     },
   ],
 
@@ -60,12 +60,11 @@ const fr: CvContent = {
     {
       title: 'Stagiaire de recherche en vision par ordinateur',
       when: 'Avril – août 2026',
-      org: 'AIRC — Computer Vision Research Team, AIST, Tsukuba, Japon (en anglais, rapport de 29 pages).',
+      org: 'AIRC — Computer Vision Research Team, AIST, Tsukuba, Japon (en anglais).',
       bullets: [
-        'ArtiFixer-360 : pipeline vidéo pinhole vers navigation 360° (COLMAP, 3DGRUT, rig 14 vues 110°, synchronisation profondeur/occlusions sur diffusion vidéo 14B, distillation géométrie verrouillée) sur cluster HPC ABCI (4 GPU, PBS/Singularity) ; +23 602 lignes, 119 tests.',
-        '−27 % d’erreur MAE de profondeur inter-vues avant distillation (0,0340 à 0,0247) et MAE temporelle de 0,037 à 0,020 (référence 117 images) ; l’évaluation sur 154 images a orienté une refonte centrée géométrie.',
-        'Simulation & ROS 2 : grille d’occupation 5 cm, A* et panoramas 4096×2048 sous DISCOVERSE/MuJoCo (nav_3dgs_pano) ; interface ROS 2 Humble à 4 nœuds pour Kachaka avec chien de garde 20 Hz et gRPC (inférence découplée sur main).',
-        'SVLR (CNRS-AIST JRL) : contribution aux bancs d’essai sur bras réel Franka Panda (manipulation de blocs avec mémoire et reconnaissance d’objets déjà vus).',
+        'ArtiFixer-360 : pipeline 14 vues 3DGS vers 360° sur HPC ABCI (4 GPU, PBS/Singularity) ; −27 % erreur profondeur (0,0340 à 0,0247), 119 tests.',
+        'Simulation & ROS 2 : DISCOVERSE/MuJoCo 360° (A*, panoramas 4K) et interface ROS 2 Humble Kachaka (watchdog 20 Hz, gRPC).',
+        'Benchmarks SVLR (CNRS-AIST JRL) : manipulation visuelle et reconnaissance d’objets sur bras réel Franka Panda.',
       ],
       links: [
         { label: 'artifixer-360-pipeline', href: repos['artifixer-360-pipeline'] },
@@ -80,9 +79,9 @@ const fr: CvContent = {
       title: 'PGE Usine 4.0 — Cellule collaborative Salle 315 MFJA',
       when: '2026 – 2027',
       tag: 'En cours',
-      org: 'Projet industriel de fin d’études (UPSSITECH 5A).',
       bullets: [
-        'Jumeau numérique & supervision ROS 2 Jazzy + Gazebo Harmonic : orchestrateur L1 PlanSys2/PDDL, sécurité ISO/TS 15066 & arrêt d’urgence cascadé, Yaskawa HC10/HC10DT (ros2_control), Stäubli TX2-60L, TIAGo, Montrac, ZED 2 (RGB-D, OpenCV), IHM React/TS (ws://:9090).',
+        'Jumeau numérique ROS 2 Jazzy / Gazebo Harmonic : orchestrateur PlanSys2 (PDDL) et sécurité ISO/TS 15066.',
+        'Pilotage Yaskawa HC10, Stäubli TX2-60L, TIAGo, Montrac ; perception ZED 2 (OpenCV) et IHM React/TS (ws://:9090).',
       ],
       links: [
         { label: '5A-SRI-PGE-USINE4-0-2026/bis', href: repos['usine40-bis'] },
@@ -93,8 +92,8 @@ const fr: CvContent = {
       title: 'TLSe Racing — Formula Student Driverless',
       when: '2025 – 2026',
       bullets: [
-        'Développement de Path Planning Studio (React, Three.js / R3F, Google Cloud Run) : simulateur cinématique 3D intégrant RRT*, optimisation QP, lissage laplacien, pipeline hybride RRT* + QP et télémétrie G-G.',
-        'Simulateur 2D Pygame, modèle capteur FOV, chargeur CSV, banc en boucle fermée, détection de cônes PyTorch et modules ROS/Python/C++.',
+        'Path Planning Studio (React, Three.js / R3F, Cloud Run) : simulateur 3D avec RRT*, QP, lissage laplacien, hybride RRT* + QP et G-G.',
+        'Simulateur 2D Pygame (capteur FOV, pistes CSV), détection de cônes PyTorch et modules ROS / Python / C++.',
       ],
       links: [
         { label: 'Path-Planning-Studio', href: repos['Path-Planning-Studio'] },
@@ -106,7 +105,7 @@ const fr: CvContent = {
       title: 'Hackathon Gendarmerie nationale — Division Drone',
       when: '2026',
       bullets: [
-        '1re place inter-écoles devant INSA, ENSEEIHT, ENAC — moteurs de planification et de coordination multi-drones (React 19, TypeScript, Leaflet, IGN, Open-Meteo).',
+        '1re place inter-écoles (devant INSA, ENSEEIHT, ENAC) : planification et coordination multi-drones (React 19, TS, Leaflet, IGN).',
       ],
       links: [{ label: 'hackathon-gendarmerie-drones', href: repos['hackathon-drones'] }],
     },
@@ -114,7 +113,8 @@ const fr: CvContent = {
       title: 'Projet Fil Rouge — Robot mobile autonome',
       when: '2024 – 2025',
       bullets: [
-        'Équipe de 6 (Arduino, Raspberry Pi, RPLiDAR ICP, commande vocale, suivi de balle) : IHM monopage Web Bluetooth, flux MJPEG, loi de centrage, cadencement vocal (PFR2) et détecteur de balles couleur en C11 pur (PFR).',
+        'IHM Web Bluetooth monopage, flux caméra MJPEG Raspberry Pi, centrage de balle et séquencement vocal (PFR2).',
+        'Détecteur de balles couleur en C11 pur (sans OpenCV) : seuillage RGB et composantes connexes (PFR).',
       ],
       links: [
         { label: 'PFR2', href: repos.PFR2 },
