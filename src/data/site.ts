@@ -33,8 +33,8 @@ export const repos = {
   'usine40-bis': 'https://github.com/5A-SRI-PGE-USINE4-0-2026/bis',
   'usine40-ihm': 'https://github.com/5A-SRI-PGE-USINE4-0-2026/ihm-orchestrateur',
   'hackathon-drones': GH + 'hackathon-gendarmerie-drones',
+  'Path-Planning-Studio': GH + 'Path-Planning-Studio',
   TLSe_Racing_Driverless: GH + 'TLSe_Racing_Driverless',
-  PathPlanning: GH + 'PathPlanning',
   PFR: GH + 'PFR',
   PFR2: 'https://github.com/waliwassim/PFR2',
 } as const;
@@ -43,6 +43,7 @@ export type RepoKey = keyof typeof repos;
 export const external = {
   aistReport: repos['artifixer-360-pipeline'] + '/blob/main/docs/assets/readme/Rapport_de_stage_2026_CARMOUZE_Guilhem.pdf',
   hackathonDemo: 'https://drone-planning.vercel.app',
+  pathPlanningDemo: 'https://path-planning-475644098248.us-west1.run.app/',
 };
 
 // ------------------------------------------------------------------- case studies
@@ -61,7 +62,7 @@ export type RoomId = 'aist' | 'tlse' | 'pfr' | 'usine';
  * One entry per case study, in reading order.
  * room is optional: projects without a dedicated room in the 3D world still appear in the Work index and case study pages.
  */
-export const caseStudies: Record<CaseSlug, { ready: boolean; room?: RoomId; code: RepoKey[]; report?: string }> = {
+export const caseStudies: Record<CaseSlug, { ready: boolean; room?: RoomId; code: RepoKey[]; report?: string; demo?: string }> = {
   'aist-360-navigation': {
     ready: true,
     room: 'aist',
@@ -76,11 +77,13 @@ export const caseStudies: Record<CaseSlug, { ready: boolean; room?: RoomId; code
   'hackathon-gendarmerie-drones': {
     ready: true,
     code: ['hackathon-drones'],
+    demo: external.hackathonDemo,
   },
   'tlse-racing-driverless': {
     ready: true,
     room: 'tlse',
-    code: ['TLSe_Racing_Driverless', 'PathPlanning'],
+    code: ['Path-Planning-Studio', 'TLSe_Racing_Driverless'],
+    demo: external.pathPlanningDemo,
   },
   'projet-fil-rouge': {
     ready: true,
@@ -119,10 +122,9 @@ export const media = {
   pfrBall: vid('pfr-ball', 640, 480, false),
   pfrHmi: vid('pfr-hmi', 432, 768, false),
   pfrRobot: img('pfr-robot.webp', 1197, 586),
+  tlseStudio: img('tlse-studio.webp', 1440, 900),
   tlseClosedLoop: vid('tlse-closed-loop', 960, 380),
-  tlsePlanners: vid('tlse-planners', 890, 300),
   tlseLaps: img('tlse-laps.webp', 1400, 960),
-  tlsePlannerFigure: img('tlse-planners.webp', 1294, 1224),
   pfrPad: vid('pfr-pad', 432, 768, false),
   pfrVoice: vid('pfr-voice', 432, 768, false),
   pfrContact: img('pfr-contact.webp', 1584, 1344),

@@ -202,6 +202,7 @@ const zero = n1.format(0);
         {tlseCase && <p class="beat__cta"><a class="btn btn--solid" href={tlseCase.href} data-case={tlseCase.slug}>{t.ui.readCase} <span aria-hidden="true">→</span></a></p>}
         <ul class="links links--inline">
           {codeOf('tlse').map((r) => <li><a class="lnk" href={repos[r]} rel="noopener">{r}</a></li>)}
+          {caseStudies[slugOfRoom('tlse')].demo && <li><a class="lnk" href={caseStudies[slugOfRoom('tlse')].demo} rel="noopener">{t.ui.demo}</a></li>}
         </ul>
       </div>
     </div>
@@ -281,6 +282,7 @@ const zero = n1.format(0);
                 {ready && <a class="lnk" href={to} data-case={slug}>{t.ui.readCase}</a>}
                 {cfg.room && <a class="lnk" href={`#${cfg.room}`}>{h.index.room}</a>}
                 {cfg.code.map((r) => <a class="lnk" href={repos[r]} rel="noopener">{r}</a>)}
+                {cfg.demo && <a class="lnk" href={cfg.demo} rel="noopener">{t.ui.demo}</a>}
               </p>
             </li>
           );

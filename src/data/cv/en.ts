@@ -1,7 +1,7 @@
 // English CV. Must fit strictly on one A4 page (verified via python tools/cv_pdf.py --png).
 // No phone number or home address on this public web CV.
 
-import { repos } from '../site';
+import { external, repos } from '../site';
 import type { CvContent } from './types';
 
 const en: CvContent = {
@@ -92,12 +92,13 @@ const en: CvContent = {
       title: 'TLSe Racing — Formula Student Driverless',
       when: '2025 – 2026',
       bullets: [
-        'Built Path Planning Studio (3D kinematic web simulator in React, Three.js, Google Cloud Run) and designed a hybrid RRT + quadratic programming (QP) planner for curvature/apex optimisation.',
+        'Built Path Planning Studio (React, Three.js / R3F, Cloud Run): 3D kinematic simulator with RRT*, QP minimum-curvature, Laplacian smoothing, hybrid RRT* + QP, and live G-G telemetry.',
         'Built the 2D Pygame simulator, FOV sensor model, CSV cone loader, closed-loop benchmark, and contributed to PyTorch cone detection and ROS/Python/C++ control & vision modules.',
       ],
       links: [
+        { label: 'Path-Planning-Studio', href: repos['Path-Planning-Studio'] },
+        { label: 'Live Demo', href: external.pathPlanningDemo },
         { label: 'TLSe_Racing_Driverless', href: repos.TLSe_Racing_Driverless },
-        { label: 'PathPlanning', href: repos.PathPlanning },
       ],
     },
     {
@@ -122,7 +123,7 @@ const en: CvContent = {
   ],
 
   skills: [
-    { group: 'Robotics & Simulation', items: 'ROS 2 (Jazzy, Humble), Gazebo Harmonic, MuJoCo, DISCOVERSE, PlanSys2 / PDDL, ros2_control, ISO/TS 15066, A*, RRT + QP' },
+    { group: 'Robotics & Simulation', items: 'ROS 2 (Jazzy, Humble), Gazebo Harmonic, MuJoCo, DISCOVERSE, PlanSys2 / PDDL, ros2_control, ISO/TS 15066, A*, RRT*, QP' },
     { group: '3D Vision & AI', items: '3D Gaussian Splatting (3DGRUT, Splatfacto), COLMAP, Video Diffusion (ArtiFixer), PyTorch, OpenCV, ZED 2 (RGB-D), Equirectangular Geometry' },
     { group: 'Languages & Web', items: 'Python, C, C++, TypeScript, JavaScript, React, Three.js, Leaflet, WebSocket, Web Bluetooth' },
     { group: 'Tooling & HPC', items: 'Docker, Singularity, HPC (PBS / ABCI), Git, Linux, pytest, Google Cloud Run' },

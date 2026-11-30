@@ -48,9 +48,10 @@ const backLabel = cfg.room ? t.ui.backToRun : L.allWork;
         {metaRows.map(([k, v]) => <div><dt class="read">{k}</dt><dd>{v}</dd></div>)}
       </dl>
 
-      {(code || cfg.report || c.videoAnchor) && (
+      {(code || cfg.demo || cfg.report || c.videoAnchor) && (
         <ul class="links case__btns">
           {code && <li><a class="btn btn--solid" href={repos[code]} rel="noopener">{t.ui.code}</a></li>}
+          {cfg.demo && <li><a class="btn" href={cfg.demo} rel="noopener">{t.ui.demo}</a></li>}
           {cfg.report && <li><a class="btn" href={cfg.report} rel="noopener">{t.ui.report}</a></li>}
           {c.videoAnchor && <li><a class="btn" href={`#${c.videoAnchor}`}>{t.ui.video}</a></li>}
         </ul>

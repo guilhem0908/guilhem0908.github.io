@@ -68,7 +68,7 @@ export interface SiteContent {
     readCase: string;
     caseSoon: string;
     backToRun: string;
-    code: string; report: string; video: string;
+    code: string; demo: string; report: string; video: string;
     repository: string;
     /** the label before a repository name, punctuation included: "Repository:" */
     repositoryLabel: string;

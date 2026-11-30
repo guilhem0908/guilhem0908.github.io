@@ -2,6 +2,7 @@
 // La typographie française est appliquée à l’export via frenchTypography.
 
 import { frenchTypography } from '../i18n/typography';
+import { external, repos } from './site';
 import type { SiteContent } from './types';
 
 const fr: SiteContent = {
@@ -30,6 +31,7 @@ const fr: SiteContent = {
     caseSoon: 'Étude de cas',
     backToRun: 'Retour à la scène 3D',
     code: 'Code',
+    demo: 'Démo en ligne',
     report: 'Rapport (PDF)',
     video: 'Vidéo',
     repository: 'Dépôt',
@@ -175,7 +177,7 @@ const fr: SiteContent = {
       kicker: 'TLSe Racing — Formula Student Driverless (2025–2026).',
       title: 'Simulation, planification et perception pour monoplace autonome',
       marquee: 'Formula Student driverless',
-      mine: 'Développement de Path Planning Studio (simulateur cinématique 3D web sous React, Three.js et Google Cloud Run) et conception d’un planificateur hybride combinant RRT et programmation quadratique (QP) pour l’optimisation de courbure et de corde.',
+      mine: 'Développement de Path Planning Studio (React, TypeScript, Three.js / React Three Fiber, Google Cloud Run) : simulateur cinématique 3D intégrant RRT*, optimisation QP de courbure minimale, lissage laplacien, pipeline hybride RRT* + QP et télémétrie G-G en direct.',
       team: 'Réalisation du simulateur 2D Pygame, du modèle de capteur à champ de vision configurable, du chargeur de pistes CSV typé et du banc d’essai en boucle fermée.',
       also: 'Contribution aux modèles de détection de cônes sous PyTorch ainsi qu’aux modules de traitement d’image et de commande sous ROS, Python et C++.',
       demo: 'Secteur capteur interactif : ajuster la portée et l’ouverture pour filtrer les cônes visibles.',
@@ -228,7 +230,7 @@ const fr: SiteContent = {
         'tlse-racing-driverless': {
           when: '2025–2026',
           name: 'TLSe Racing — Formula Student Driverless',
-          line: 'Path Planning Studio (React, Three.js, Cloud Run), planificateur hybride RRT + QP, simulateur 2D Pygame et capteur FOV, détection de cônes PyTorch, modules ROS/Python/C++.',
+          line: 'Path Planning Studio (React, Three.js / R3F, Cloud Run : RRT*, QP, laplacien, hybride RRT* + QP, télémétrie G-G), simulateur 2D Pygame & capteur FOV, détection PyTorch, ROS/Python/C++.',
         },
         'projet-fil-rouge': {
           when: '2024–2025',
@@ -676,43 +678,43 @@ const fr: SiteContent = {
 
     // ---------------------------------------------------------------- TLSe Racing
     'tlse-racing-driverless': {
-      metaTitle: 'TLSe Racing Driverless — Planification & Simulation | Guilhem Carmouze',
+      metaTitle: 'TLSe Racing Driverless — Path Planning Studio & Simulation | Guilhem Carmouze',
       metaDescription:
-        'Formula Student Driverless (TLSe Racing, 2025–2026) : Path Planning Studio (React, Three.js, Cloud Run), planificateur hybride RRT + QP, simulateur 2D Pygame & boucle fermée, détection PyTorch et modules ROS/Python/C++.',
+        'Formula Student Driverless (TLSe Racing, 2025–2026) : Path Planning Studio (React, Three.js / R3F, Cloud Run, RRT*, QP, lissage laplacien, hybride RRT* + QP, télémétrie G-G), simulateur 2D Pygame & boucle fermée, détection PyTorch et modules ROS/Python/C++.',
       kicker: 'TLSe Racing — Formula Student Driverless (2025–2026)',
-      title: 'Simulation, planification hybride RRT + QP et perception driverless',
+      title: 'Path Planning Studio, simulation et perception driverless',
       outcome:
-        'Développement de Path Planning Studio (simulateur cinématique 3D web sous React, Three.js et Google Cloud Run), conception d’un planificateur hybride RRT + programmation quadratique (QP) pour l’optimisation de courbure et de corde, réalisation du simulateur 2D Pygame et de son capteur FOV, ainsi que des contributions en détection PyTorch et modules ROS/Python/C++.',
+        'Développement de Path Planning Studio (simulateur cinématique 3D web sous React, Three.js / React Three Fiber, Recharts et Google Cloud Run) intégrant RRT*, optimisation QP, lissage laplacien, pipeline hybride RRT* + QP et télémétrie G-G, avec simulateur 2D Pygame en boucle fermée, détection PyTorch et modules ROS/Python/C++.',
       meta: {
-        role: 'Ingénieur logiciel & simulation driverless — Path Planning Studio, planificateur hybride RRT + QP, simulateur 2D / capteur FOV / banc en boucle fermée, perception PyTorch & modules ROS.',
+        role: 'Ingénieur logiciel & simulation driverless — Path Planning Studio (simulateur 3D web & chaînes RRT*/QP/laplacien), simulateur 2D / capteur FOV / banc en boucle fermée, perception PyTorch & modules ROS.',
         team: 'Sous-équipe driverless de TLSe Racing.',
         period: 'Saison 2025–2026',
         organisation: 'TLSe Racing, équipe Formula Student (Toulouse)',
-        stack: 'React, Three.js, Google Cloud Run, Python, Pygame, PyTorch, ROS, C++, NumPy, SciPy, pytest',
+        stack: 'React, TypeScript, Three.js, React Three Fiber, Recharts, Google Cloud Run, Python, Pygame, PyTorch, ROS, C++, pytest',
       },
-      videoAnchor: 'lead',
+      videoAnchor: 'built-h',
       lead: {
         kind: 'media',
-        media: 'tlseClosedLoop',
-        alt: 'Deux vues du simulateur 2D en boucle fermée sur piste de cônes : piste complète à gauche et secteur du capteur centré sur la voiture à droite.',
+        media: 'tlseStudio',
+        alt: 'Simulateur 3D web Path Planning Studio exécutant le pipeline hybride RRT* + QP en caméra poursuite sur le circuit peanut avec diagramme G-G et courbe de vitesse en direct.',
         caption:
-          'Simulation 2D en boucle fermée sur la piste belgium (portée 4 m, champ de vision 100°, vitesse ×2) : cônes estompés non encore vus, cônes en couleur mémorisés, cônes cerclés dans le secteur capteur actif et ligne centrale rouge issue des paires.',
+          'Path Planning Studio (déployé sur Google Cloud Run) : simulation cinématique 3D sur le circuit peanut avec planificateur hybride RRT* + QP, caméra poursuite, diagramme G-G et télémétrie de vitesse.',
       },
       summary: {
         problem:
-          'Doter l’équipe driverless d’outils de simulation 2D/3D et de planification permettant de tester l’appariement de cônes, le lissage de trajectoire et la boucle de commande avant roulage sur véhicule.',
+          'Doter l’équipe driverless d’outils de simulation 2D/3D interactifs et de planificateurs permettant de tester l’appariement de cônes, l’optimisation de courbure et la boucle de commande avant roulage sur véhicule.',
         built:
-          'Path Planning Studio (simulateur 3D web React/Three.js sur Cloud Run), un planificateur hybride RRT + QP, le simulateur 2D Pygame avec capteur FOV et banc en boucle fermée, ainsi que la détection de cônes PyTorch et des modules ROS/Python/C++.',
+          'Path Planning Studio (React, TypeScript, Three.js / R3F, Cloud Run) avec RRT*, QP, lissage laplacien, hybride RRT* + QP et télémétrie G-G, complété par le simulateur 2D Pygame (TLSe_Racing_Driverless), la détection PyTorch et des modules ROS/Python/C++.',
         result:
-          'La boucle fermée valide 3 tours sur chacune des 4 pistes fournies (0 cône touché sur 3 pistes), complétée par un banc d’essai de 78 exécutions sur 26 circuits de cônes.',
+          'Studio 3D interactif déployé sur Cloud Run et banc en boucle fermée validant 3 tours sur chacune des 4 pistes fournies (0 cône touché sur 3 pistes).',
       },
 
       context: [
         {
           kind: 'text',
           body: [
-            'Au cours de la saison 2025–2026 au sein de l’équipe driverless de TLSe Racing (Formula Student), j’ai travaillé de bout en bout sur la simulation, la planification de trajectoire, la perception et la commande.',
-            'Pour accélérer la validation algorithmique hors piste, j’ai développé un studio cinématique 3D dans le navigateur (Path Planning Studio) ainsi que des simulateurs Python/Pygame légers (TLSe_Racing_Driverless et PathPlanning), parallèlement aux briques de détection de cônes PyTorch et modules ROS/Python/C++.',
+            'Au cours de la saison 2025–2026 au sein de l’équipe driverless de TLSe Racing (Formula Student), j’ai travaillé de bout en bout sur la planification de trajectoire, les outils de simulation, la perception et la commande.',
+            'Pour accélérer la validation algorithmique hors piste, j’ai développé Path Planning Studio — un simulateur cinématique 3D dans le navigateur déployé sur Google Cloud Run — ainsi qu’un banc de simulation 2D Python/Pygame léger (TLSe_Racing_Driverless), parallèlement aux briques PyTorch de détection de cônes et modules ROS/Python/C++.',
           ],
         },
       ],
@@ -722,16 +724,11 @@ const fr: SiteContent = {
           kind: 'steps',
           items: [
             {
-              tag: 'Simulateur 3D Web',
-              title: 'Path Planning Studio (React, Three.js, Google Cloud Run)',
-              body: 'Développement d’un simulateur cinématique 3D web permettant d’inspecter des circuits de cônes, régler les paramètres en direct et visualiser les trajectoires planifiées dans le navigateur, déployé sur Google Cloud Run.',
-            },
-            {
-              tag: 'Planification',
-              title: 'Planificateur hybride RRT + Programmation Quadratique (QP)',
-              body: 'Conception d’un planificateur à deux étages combinant l’exploration par arbre aléatoire (RRT) pour extraire un corridor praticable et l’optimisation par programmation quadratique (QP) pour lisser la courbure et optimiser le passage à la corde.',
-              repo: 'PathPlanning',
-              repoNote: 'banc de planification hors ligne & 26 circuits',
+              tag: 'Simulateur 3D Web & Planification',
+              title: 'Path Planning Studio (React, Three.js / R3F, RRT*, QP, laplacien, Cloud Run)',
+              body: 'Développement d’un simulateur cinématique 3D interactif sous React, TypeScript, Three.js / React Three Fiber et Recharts, déployé sur Google Cloud Run. Implémente RRT*, l’optimisation par programmation quadratique (QP) à courbure minimale, le lissage laplacien, un pipeline hybride RRT* + QP et un planificateur local à 5 cônes, avec caméras Orbit/Chase/Helicopter/Cockpit, voiture fantôme, import/export CSV et télémétrie G-G / vitesse / courbure en direct.',
+              repo: 'Path-Planning-Studio',
+              repoNote: 'simulateur 3D React / Three.js, chaînes RRT* / QP / laplacien & télémétrie G-G',
             },
             {
               tag: 'Simulation 2D & Boucle fermée',
@@ -766,11 +763,11 @@ const fr: SiteContent = {
         },
         {
           kind: 'media',
-          media: 'tlsePlanners',
+          media: 'tlseClosedLoop',
           wide: true,
-          alt: 'Lecture côte à côte des planificateurs midpoint, rrt et rrt-lsq sur small_track.',
+          alt: 'Deux vues du simulateur 2D en boucle fermée sur piste de cônes : piste complète à gauche et secteur du capteur centré sur la voiture à droite.',
           caption:
-            'Comparaison des trois planificateurs de PathPlanning sur small_track (vitesse constante) : midpoint (104 m), rrt (102 m) et rrt-lsq (100 m).',
+            'Simulation 2D en boucle fermée sur la piste belgium (portée 4 m, champ de vision 100°, vitesse ×2) : cônes estompés non encore vus, cônes en couleur mémorisés, cônes cerclés dans le secteur capteur actif et ligne centrale rouge issue des paires.',
         },
       ],
 
@@ -794,14 +791,13 @@ const fr: SiteContent = {
         },
         {
           kind: 'table',
-          caption: 'Bancs en boucle fermée (32 essais de 3 tours, graines déterministes) et planificateurs hors ligne (78 essais sur 26 cartes CSV).',
+          caption: 'Banc en boucle fermée sous TLSe_Racing_Driverless (32 essais de 3 tours, graines déterministes).',
           head: ['Mesure', 'Valeur', 'Analyse'],
           rows: [
             ['Capteur par défaut 4 m / 100° (4 pistes)', '3 / 3 tours valides partout', '0 cône touché sur belgium, peanut, small_track ; 11/tour sur la piste à épingles.'],
             ['Temps au tour sur belgium (4 m/100°, 8 m/120°, 12 m/120°)', '25,28 s → 20,32 s → 19,54 s', 'Une portée accrue autorise une vitesse plus élevée sous contrainte d’accélération latérale.'],
             ['Ablation sans repli unilatéral (4 m / 100°)', 'Sortie sur 4 / 4 pistes', 'Perte de piste entre 8 s et 32 s : le repli unilatéral est critique en virage serré.'],
             ['Bruit de détection (0,1 m vs 0,2 m par axe)', '0 perdue → 2 perdues', 'La mémoire lisse 0,1 m de gigue ; 0,2 m dégrade belgium et les épingles.'],
-            ['Temps médian PathPlanning (midpoint, rrt, rrt-lsq)', '63 ms, 27,7 s, 34,1 s', '78 exécutions sur 26 pistes de cônes.'],
           ],
         },
         {
@@ -819,17 +815,8 @@ const fr: SiteContent = {
           kind: 'list',
           items: [
             { title: 'Épingles serrées contre suivi strict de ligne centrale.', text: 'Sur la piste à épingles, le rayon de la ligne médiane descend à 2,13 m sous le rayon minimal de braquage de 2,65 m du modèle simulé, entraînant 11 contacts par tour sans coupe à la corde sur toute la largeur.' },
-            { title: 'Marge d’obstacle RRT* sur portes étroites.', text: 'Dans le banc hors ligne PathPlanning, un disque d’obstacle de 1,2 m par cône obstrue les portes inférieures à 2,4 m (23 pistes sur 26), motivant précisément la relaxation QP centrée corde.' },
-            { title: 'Hypothèses de simulation 2D.', text: 'Le simulateur Pygame suppose une pose exacte, une visibilité géométrique sans occlusion et une bicyclette sans modèle de pneus : il valide l’algorithmique, sans prédire des chronos sur piste.' },
+            { title: 'Hypothèses cinématiques de simulation.', text: 'Le studio 3D web comme le simulateur 2D Pygame reposent sur un modèle bicyclette cinématique sans dynamique pneumatique ni occlusions physiques : ils servent de bancs algorithmiques, sans prédire des chronos sur piste.' },
           ],
-        },
-        {
-          kind: 'media',
-          media: 'tlsePlannerFigure',
-          wide: true,
-          alt: 'Grille comparant midpoint, rrt et rrt-lsq sur small_track, peanut et Zandvoort_cones.',
-          caption:
-            'Trajectoires des planificateurs hors ligne sur small_track, peanut et Zandvoort_cones illustrant la contrainte d’étroitesse des portes pour RRT*.',
         },
       ],
 
@@ -837,15 +824,16 @@ const fr: SiteContent = {
         {
           kind: 'list',
           items: [
-            { text: 'Travaux menés au sein de l’équipe driverless de TLSe Racing (saison 2025–2026) ; TLSe_Racing_Driverless et PathPlanning hébergent les prototypes de simulation Python/Pygame.' },
+            { text: 'Travaux menés au sein de l’équipe driverless de TLSe Racing (saison 2025–2026) ; Path-Planning-Studio héberge le simulateur 3D React/Three.js et TLSe_Racing_Driverless les prototypes Python/Pygame en boucle fermée.' },
             { text: 'Références : poursuite pure (Coulter, 1992), appariement par graphe de Gabriel (Gabriel & Sokal, 1969), RRT* (Karaman & Frazzoli, 2011).' },
           ],
         },
       ],
 
       links: [
-        { label: 'TLSe_Racing_Driverless (simulateur 2D & banc boucle fermée)', href: 'https://github.com/guilhem0908/TLSe_Racing_Driverless' },
-        { label: 'PathPlanning (planificateurs, visualiseur & banc 26 pistes)', href: 'https://github.com/guilhem0908/PathPlanning' },
+        { label: 'Path-Planning-Studio (simulateur 3D React / Three.js / RRT* + QP)', href: repos['Path-Planning-Studio'] },
+        { label: 'Démo 3D en ligne (Google Cloud Run)', href: external.pathPlanningDemo },
+        { label: 'TLSe_Racing_Driverless (simulateur 2D & banc boucle fermée)', href: repos.TLSe_Racing_Driverless },
       ],
     },
 

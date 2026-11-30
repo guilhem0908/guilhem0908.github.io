@@ -1,7 +1,7 @@
 // CV français. Doit tenir strictement sur une page A4 (vérifié via python tools/cv_pdf.py --png).
 // Aucun numéro de téléphone ni adresse postale personnelle sur cette page publique.
 
-import { repos } from '../site';
+import { external, repos } from '../site';
 import { frenchTypography } from '../../i18n/typography';
 import type { CvContent } from './types';
 
@@ -93,12 +93,13 @@ const fr: CvContent = {
       title: 'TLSe Racing — Formula Student Driverless',
       when: '2025 – 2026',
       bullets: [
-        'Développement de Path Planning Studio (simulateur cinématique 3D web React, Three.js, Google Cloud Run) et conception d’un planificateur hybride RRT + programmation quadratique (QP) pour l’optimisation de courbure et de corde.',
+        'Développement de Path Planning Studio (React, Three.js / R3F, Google Cloud Run) : simulateur cinématique 3D intégrant RRT*, optimisation QP, lissage laplacien, pipeline hybride RRT* + QP et télémétrie G-G.',
         'Simulateur 2D Pygame, modèle capteur FOV, chargeur CSV, banc en boucle fermée, détection de cônes PyTorch et modules ROS/Python/C++.',
       ],
       links: [
+        { label: 'Path-Planning-Studio', href: repos['Path-Planning-Studio'] },
+        { label: 'Démo en ligne', href: external.pathPlanningDemo },
         { label: 'TLSe_Racing_Driverless', href: repos.TLSe_Racing_Driverless },
-        { label: 'PathPlanning', href: repos.PathPlanning },
       ],
     },
     {
@@ -123,7 +124,7 @@ const fr: CvContent = {
   ],
 
   skills: [
-    { group: 'Robotique & Simulation', items: 'ROS 2 (Jazzy, Humble), Gazebo Harmonic, MuJoCo, DISCOVERSE, PlanSys2 / PDDL, ros2_control, ISO/TS 15066, A*, RRT + QP' },
+    { group: 'Robotique & Simulation', items: 'ROS 2 (Jazzy, Humble), Gazebo Harmonic, MuJoCo, DISCOVERSE, PlanSys2 / PDDL, ros2_control, ISO/TS 15066, A*, RRT*, QP' },
     { group: 'Vision 3D & IA', items: '3D Gaussian Splatting (3DGRUT, Splatfacto), COLMAP, Diffusion vidéo (ArtiFixer), PyTorch, OpenCV, ZED 2 (RGB-D), Géométrie panoramique' },
     { group: 'Langages & Web', items: 'Python, C, C++, TypeScript, JavaScript, React, Three.js, Leaflet, WebSocket, Web Bluetooth' },
     { group: 'Outils & HPC', items: 'Docker, Singularity, HPC (PBS / ABCI), Git, Linux, pytest, Google Cloud Run' },
