@@ -37,7 +37,7 @@ out.mkdir(parents=True, exist_ok=True)
 
 HOME = [('hero', 0.0), ('aist', 0.05), ('aist', 0.2), ('aist', 0.5), ('aist', 0.66),
         ('aist', 0.8), ('aist', 0.97), ('svlr', 0.4), ('tlse', 0.25), ('tlse', 0.7),
-        ('usine', 0.3), ('usine', 0.6), ('pfr', 0.4), ('pfr', 0.8), ('lab', 0.3), ('lab', 0.75),
+        ('usine', 0.3), ('usine', 0.6), ('pfr', 0.4), ('pfr', 0.8),
         ('index', 0.5), ('contact', 0.0)]
 
 

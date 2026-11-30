@@ -75,15 +75,6 @@ const bare = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\
               ))}
             </dl>
           </section>
-          <section class="cv-sec" aria-labelledby="cv-side">
-            <h2 class="cv-h" id="cv-side">{hs.side}</h2>
-            <p class="cv-entry__note">{cv.side.note}</p>
-            <ul class="cv-sideprojects">
-              {cv.side.items.map((p) => (
-                <li><a class="cv-sideprojects__name" href={p.href} rel="noopener">{p.name}</a><span>{p.text}</span></li>
-              ))}
-            </ul>
-          </section>
           <section class="cv-sec" aria-labelledby="cv-languages">
             <h2 class="cv-h" id="cv-languages">{hs.languages}</h2>
             <ul class="cv-langs">

@@ -124,7 +124,7 @@ async function run() {
     ['usine', 0.14, small ? 72 : 58], ['usine', 0.42, small ? 84 : 66], ['usine', 0.76, small ? 84 : 66], ['usine', 0.95, small ? 72 : 58],
     ['pfr', 0.2, small ? 70 : 60],
   ]);
-  D.set('top', [['lab', 0.02, 0], ['lab', 0.62, 1, inOut3], ['contact', 0, 1]]);
+  D.set('top', [['index', 0.0, 0], ['index', 0.26, 1, inOut3], ['contact', 0, 1]]);
   D.set('fogNear', [['hero', 0, 7], ['tlse', 1, 7], ['usine', 0.3, 11], ['usine', 0.9, 11], ['pfr', 0.1, 6]]);
   D.set('fogFar', [['hero', 0, 20], ['tlse', 1, 20], ['usine', 0.3, 30], ['usine', 0.9, 30], ['pfr', 0.1, 17]]);
   // the room develops from the blueprint print into true colour on the way in, then its raw render is repaired
@@ -239,13 +239,13 @@ async function run() {
   // where each anchor lands (a moment that reads well, not the section edge)
   const landing: Record<string, [string, number]> = {
     hero: ['hero', 0], aist: ['aist', 0.05], svlr: ['svlr', 0.2], tlse: ['tlse', 0.12], usine: ['usine', 0.5],
-    pfr: ['pfr', 0.3], lab: ['lab', 0.06], work: ['index', 0], contact: ['contact', 0],
+    pfr: ['pfr', 0.3], work: ['index', 0], contact: ['contact', 0],
   };
   const yFor = (id: string) => {
     const l = landing[id];
     if (!l) return null;
     if (id === 'contact') return document.documentElement.scrollHeight - window.innerHeight;
-    if (id === 'work') return Math.max(0, D.yOf('index', 0) - window.innerHeight * 0.12);
+    if (id === 'work') return Math.max(0, D.yOf('index', 0.24));
     return D.yOf(l[0], l[1]);
   };
   const goTo = (id: string) => {
@@ -303,7 +303,7 @@ async function run() {
     if ((e.key === 'l' || e.key === 'L') && !e.metaKey && !e.ctrlKey && !(e.target as HTMLElement).closest('input')) toggleLens();
   });
   window.addEventListener('click', (e) => {
-    if (!fine || (e.target as HTMLElement).closest('a,button,input,label,video,.labcard,.labrow,.irow,.cmp')) return;
+    if (!fine || (e.target as HTMLElement).closest('a,button,input,label,video,.irow,.cmp')) return;
     toggleLens();
   });
 
@@ -445,11 +445,11 @@ async function run() {
   let lastRender = 0;
   let giantCss = '';
   const hud = $('.hud');
-  // on phones the instruments sit at the bottom of the screen, where the lab enters: they step aside just before it does
-  const labHead = $('.labhome');
+  // on phones the instruments sit at the bottom of the screen, where the index enters: they step aside just before it does
+  const indexHead = $('.index');
   let hudAwayY = Infinity;
   const measureHud = () => {
-    hudAwayY = labHead.getBoundingClientRect().top + window.scrollY - window.innerHeight - 40;
+    hudAwayY = indexHead ? indexHead.getBoundingClientRect().top + window.scrollY - window.innerHeight - 40 : Infinity;
   };
   // runs before GSAP renders its animations: the time between this and the frame callback is theirs
   gsap.ticker.add(() => { rafStart = performance.now(); }, false, true);
@@ -468,8 +468,8 @@ async function run() {
     const p1 = rec ? performance.now() : 0;
     if (rec) { perf.set(F.LENIS, pL - now); perf.set(F.Y, y); perf.y = y; if (p1 - pL > 3) perf.event('reflow', `${(p1 - pL).toFixed(1)} ms`); }
     if (!scrolled && y > 12) cueOff();
-    // lab and index are plain flow: the header gets a ground, the map steps aside on phones
-    const flow = open && D.progress('lab', y) > -0.02 && y < D.yOf('contact', 0) - window.innerHeight * 0.45;
+    // index is plain flow: the header gets a ground, the map steps aside on phones
+    const flow = open && D.progress('index', y) > -0.02 && y < D.yOf('contact', 0) - window.innerHeight * 0.45;
     html.classList.toggle('in-flow', flow);
     // on a phone the instruments also step aside for the one stage of the AIST room, which needs the whole screen
     const ap = D.progress('aist', y);
@@ -491,7 +491,7 @@ async function run() {
     world.planShift = I.active ? 0 : 1;
     pfrP = D.progress('pfr', y);
     // the feed on the wall plays in the room and stops as the camera leaves through the roof (its last frame stays)
-    world.inPfr = pfrP > 0.02 && D.progress('lab', y) < 0.12;
+    world.inPfr = pfrP > 0.02 && D.progress('index', y) < 0.12;
     if (world.feedPlaying) feedSeen = now;
     world.frame(deltaMs / 1000);
     const p2 = rec ? performance.now() : 0;

@@ -7,17 +7,15 @@ import Compare from '../components/Compare.astro';
 import Media from '../components/Media.astro';
 import '../styles/home.css';
 import { getContent } from '../data';
-import { CASE_SLUGS, caseStudies, external, media, person, publishedSide, repos, slugOfRoom, type Lang, type RoomId } from '../data/site';
+import { CASE_SLUGS, caseStudies, media, person, repos, slugOfRoom, type Lang, type RoomId } from '../data/site';
 import { caseReady, cvReady, href } from '../i18n/routes';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = getContent(lang);
-const en = getContent('en');
 const h = t.home;
 const run = h.run;
 const cv = cvReady(lang) ? href(lang, 'cv') : null;
-const labHref = href(lang, 'lab');
 
 /** link to the case study of a room, or null while that page is switched off */
 const caseOf = (room: RoomId) => {
@@ -26,13 +24,6 @@ const caseOf = (room: RoomId) => {
 };
 const aistCase = caseOf('aist'), tlseCase = caseOf('tlse'), usineCase = caseOf('usine'), pfrCase = caseOf('pfr');
 const codeOf = (room: RoomId) => caseStudies[slugOfRoom(room)].code;
-
-const side = publishedSide
-  .map((p) => ({ ...p, copy: t.lab.projects[p.name] ?? en.lab.projects[p.name] }))
-  .filter((p) => p.copy);
-// the strongest are cards with their clip (the only videos of the section); the others are one line each
-const cards = side.filter((p) => p.card);
-const rows = side.filter((p) => !p.card);
 
 const waypoints: [string, string][] = [
   ['hero', h.waypoints.hero], ['aist', h.waypoints.aist], ['tlse', h.waypoints.tlse], ['usine', h.waypoints.usine], ['pfr', h.waypoints.pfr],
@@ -170,7 +161,7 @@ const zero = n1.format(0);
     </div>
   </section>
 
-  <!-- 3. SVLR (one short sentence, no metric, no link) -->
+  <!-- 3. SVLR (Franka Panda benchmarks) -->
   <section id="svlr" data-sec="svlr" class="sec sec--svlr">
     <div class="stage">
       <div class="beat beat--br plate" data-in="-0.35" data-out="0.8">
@@ -227,7 +218,11 @@ const zero = n1.format(0);
         <p class="body">{h.usine.text}</p>
         <p class="small hz gl-only">{h.usine.note}</p>
         {usineCase && <p class="beat__cta"><a class="btn btn--solid" href={usineCase.href} data-case={usineCase.slug}>{t.ui.readCase} <span aria-hidden="true">→</span></a></p>}
+        <ul class="links links--inline">
+          {codeOf('usine').map((r) => <li><a class="lnk" href={repos[r]} rel="noopener">{r}</a></li>)}
+        </ul>
       </div>
+      <img class="static-only usine__static" src={media.usineIhm.src} width={media.usineIhm.w} height={media.usineIhm.h} loading="lazy" alt={h.usine.title} />
     </div>
   </section>
 
@@ -264,47 +259,7 @@ const zero = n1.format(0);
     </div>
   </section>
 
-  <!-- 7. lab: the published side projects -->
-  <section id="lab" data-sec="lab" class="sec sec--lab">
-    <div class="labhome">
-      <header class="labhome__head" data-rise>
-        <h2 class="t">{h.lab.title}</h2>
-        <p class="body">{h.lab.text}</p>
-        <p><a class="btn" href={labHref}>{h.lab.more} <span aria-hidden="true">→</span></a></p>
-      </header>
-      <ul class="labcards">
-        {cards.map((p) => (
-          <li class="labcard" data-rise>
-            <a class="labcard__media" href={`${labHref}#${p.name}`} tabindex="-1" aria-hidden="true">
-              <Media name={p.visual!} alt="" vt={`lab-${p.name}`} />
-            </a>
-            <div class="labcard__txt">
-              <h3 class="labcard__name"><a href={`${labHref}#${p.name}`}>{p.name}</a></h3>
-              <p class="small labcard__what">{p.copy!.what}</p>
-              <BigFigure figure={p.copy!.result} size="m" />
-              {p.copy!.credit && <p class="small labcard__credit">{p.copy!.credit}</p>}
-              <p class="labcard__links"><a class="lnk" href={repos[p.repo!]} rel="noopener">{t.ui.repository}</a></p>
-            </div>
-          </li>
-        ))}
-      </ul>
-      {rows.length > 0 && (
-        <div class="labmore" data-rise>
-          <h3 class="read labmore__h">{h.lab.others}</h3>
-          <ul class="labrows">
-            {rows.map((p) => (
-              <li class="labrow">
-                <h4 class="labrow__name"><a href={`${labHref}#${p.name}`}>{p.name}</a></h4>
-                <p class="small labrow__line">{p.copy!.short ?? p.copy!.what}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-    </div>
-  </section>
-
-  <!-- 8. project index: the run without the run -->
+  <!-- 7. project index -->
   <section id="work" data-sec="index" class="sec sec--index">
     <div class="index">
       <header class="index__head" data-rise>
@@ -324,23 +279,17 @@ const zero = n1.format(0);
               <p class="irow__line body">{row.line}</p>
               <p class="irow__links">
                 {ready && <a class="lnk" href={to} data-case={slug}>{t.ui.readCase}</a>}
-                <a class="lnk" href={`#${cfg.room}`}>{h.index.room}</a>
+                {cfg.room && <a class="lnk" href={`#${cfg.room}`}>{h.index.room}</a>}
                 {cfg.code.map((r) => <a class="lnk" href={repos[r]} rel="noopener">{r}</a>)}
               </p>
             </li>
           );
         })}
-        <li class="irow" data-rise>
-          <p class="irow__when read">2026</p>
-          <h3 class="irow__name"><a href={labHref}>{h.lab.title}</a></h3>
-          <p class="irow__line body">{h.lab.text}</p>
-          <p class="irow__links"><a class="lnk" href={labHref}>{h.lab.more}</a></p>
-        </li>
       </ol>
     </div>
   </section>
 
-  <!-- 9. contact -->
+  <!-- 8. contact -->
   <section id="contact" data-sec="contact" class="sec sec--contact">
     <div class="stage contact">
       <h2 class="d-l" data-converge data-on-view>{h.contact.title}</h2>

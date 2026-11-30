@@ -57,7 +57,7 @@ with sync_playwright() as pw:
     }""")
     time.sleep(1.0)
     # the part of the run that is walked: from the hero to the moment the camera leaves through the roof
-    y0, y1 = page.evaluate("() => { const n = window.__navrun; return [0, n.D.yOf('lab', 0.02)]; }")
+    y0, y1 = page.evaluate("() => { const n = window.__navrun; return [0, n.D.yOf('index', 0.02)]; }")
     canvas = page.locator('#world')
     worst = None
     for i in range(STEPS):

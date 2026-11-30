@@ -1,6 +1,4 @@
 // Copy for the parts of the shell that no page owns: structured data and the 404 page.
-// English and French are written; a language is added by adding its key (copy `en`).
-// Titles, descriptions and share alt texts of the pages stay in data/en.ts and data/cv/en.ts.
 
 import { DEFAULT_LANG, type Lang } from './site';
 import { frenchTypography } from '../i18n/typography';
@@ -23,37 +21,39 @@ export interface ShellCopy {
 export const shell: Partial<Record<Lang, ShellCopy>> = {
   en: {
     person: {
-      jobTitle: 'Robotics engineering student',
+      jobTitle: 'Final-year robotics engineering student',
       school: 'UPSSITECH, University of Toulouse',
       knowsAbout: [
         '3D Gaussian Splatting',
         '360-degree vision',
-        'Robot navigation',
         'ROS 2',
-        'Industry 4.0 smart factory (Usine 4.0)',
+        'Robot navigation',
+        'Collaborative robotics (Usine 4.0)',
+        'Autonomous systems',
       ],
     },
     notFound: {
       title: 'Page not found | Guilhem Carmouze',
-      description: 'This page does not exist. Go back to the portfolio of Guilhem Carmouze.',
+      description: 'This page does not exist. Back to the portfolio of Guilhem Carmouze.',
       kicker: 'Error 404',
       heading: 'No path.',
-      text: 'The planner searched the whole map and found no route to this address. The link may be mistyped, or the page may have moved.',
+      text: 'The planner searched the occupancy grid and found no route to this address. The link may be mistyped, or the page may have moved.',
       requested: 'Requested',
       mapAlt: 'An occupancy grid with a red planned path that stops in front of a wall',
-      actions: { home: 'Back to the run', index: 'Project index', cv: 'CV' },
+      actions: { home: 'Back to home', index: 'Project index', cv: 'CV' },
     },
   },
   fr: frenchTypography({
     person: {
-      jobTitle: 'Étudiant ingénieur en robotique',
+      jobTitle: 'Étudiant ingénieur en robotique (5e année)',
       school: 'UPSSITECH, Université de Toulouse',
       knowsAbout: [
         '3D Gaussian Splatting',
         'Vision 360°',
-        'Navigation de robots',
         'ROS 2',
-        'Usine 4.0 (Industrie 4.0, usine connectée)',
+        'Navigation autonome',
+        'Robotique collaborative (Usine 4.0)',
+        'Systèmes autonomes',
       ],
     },
     notFound: {
@@ -61,10 +61,10 @@ export const shell: Partial<Record<Lang, ShellCopy>> = {
       description: 'Cette page n’existe pas. Retour au portfolio de Guilhem Carmouze.',
       kicker: 'Erreur 404',
       heading: 'Aucun chemin.',
-      text: 'Le planificateur a parcouru toute la carte et n’a trouvé aucun itinéraire vers cette adresse. Le lien est peut-être mal saisi, ou la page a déménagé.',
+      text: 'Le planificateur a parcouru toute la grille et n’a trouvé aucun itinéraire vers cette adresse. Le lien est peut-être mal saisi, ou la page a été déplacée.',
       requested: 'Adresse demandée',
       mapAlt: 'Une grille d’occupation avec un chemin rouge planifié qui s’arrête devant un mur',
-      actions: { home: 'Retour au parcours', index: 'Index des projets', cv: 'CV' },
+      actions: { home: 'Retour à l’accueil', index: 'Index des projets', cv: 'CV' },
     },
   }),
 };

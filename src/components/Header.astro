@@ -1,5 +1,5 @@
 ---
-// The shared header: name (home), Work, Lab, CV, language switch, GitHub.
+// The shared header: name (home), Work, CV, language switch, GitHub.
 // CV and the language switch appear only when their page exists (data/site.ts, data/<lang>.ts).
 import { getContent } from '../data';
 import { person, type CaseSlug, type Lang } from '../data/site';
@@ -23,7 +23,6 @@ const other = alternates(kind, slug).find((a) => a.lang !== lang);
   </a>
   <nav class="top__nav" aria-label={t.label}>
     <a href={workHref} aria-current={kind === 'work' ? 'true' : undefined}>{t.work}</a>
-    <a href={href(lang, 'lab')} aria-current={kind === 'lab' ? 'page' : undefined}>{t.lab}</a>
     {cvReady(lang) && <a href={href(lang, 'cv')} aria-current={kind === 'cv' ? 'page' : undefined}>{t.cv}</a>}
     {other && <a class="top__lang" href={other.href} hreflang={other.lang} lang={other.lang} aria-label={t.switchLabel}>{t.switchTo}</a>}
     <a href={person.github} rel="me noopener">{t.github}</a>

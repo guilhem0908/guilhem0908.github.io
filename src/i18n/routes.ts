@@ -3,7 +3,6 @@
 //
 //   /                          /fr/
 //   /work/<slug>/              /fr/projets/<slug>/
-//   /lab/                      /fr/labo/
 //   /cv/                       /fr/cv/
 //
 // A page exists only if its switch is on (data/site.ts) and its content exists (data/<lang>.ts).
@@ -13,11 +12,11 @@ import { cvLangs, hasCv } from '../data/cv';
 import { CASE_SLUGS, DEFAULT_LANG, caseStudies, flags, type CaseSlug, type Lang } from '../data/site';
 
 /** '404' is the not-found page: it exists once, at /404.html, and is never listed or translated. */
-export type PageKind = 'home' | 'work' | 'lab' | 'cv' | '404';
+export type PageKind = 'home' | 'work' | 'cv' | '404';
 
-export const SEGMENTS: Record<Lang, { work: string; lab: string; cv: string }> = {
-  en: { work: 'work', lab: 'lab', cv: 'cv' },
-  fr: { work: 'projets', lab: 'labo', cv: 'cv' },
+export const SEGMENTS: Record<Lang, { work: string; cv: string }> = {
+  en: { work: 'work', cv: 'cv' },
+  fr: { work: 'projets', cv: 'cv' },
 };
 
 const prefix = (lang: Lang) => (lang === DEFAULT_LANG ? '' : `/${lang}`);
@@ -29,7 +28,6 @@ export function href(lang: Lang, kind: PageKind, slug?: CaseSlug): string {
   if (kind === '404') return '/404.html';
   if (kind === 'home') return `${p}/`;
   if (kind === 'work') return `${p}/${seg.work}/${slug}/`;
-  if (kind === 'lab') return `${p}/${seg.lab}/`;
   return `${p}/${seg.cv}/`;
 }
 

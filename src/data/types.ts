@@ -1,6 +1,6 @@
 // Shape of a language file. en.ts implements it; fr.ts must implement the same shape.
 
-import type { CaseSlug, Lang, MediaKey, RepoKey, SideName } from './site';
+import type { CaseSlug, Lang, MediaKey, RepoKey } from './site';
 
 export interface LinkItem { label: string; href: string }
 
@@ -57,29 +57,14 @@ export interface Room {
   title: string;
 }
 
-export interface SideCopy {
-  /** one sentence: what the project is */
-  what: string;
-  /** what the visual shows (also its alt text) */
-  shows: string;
-  /** one measured result, reproduced by a script in the repository */
-  result: BigFigure;
-  /** which part of the real work it extends */
-  extends: string;
-  /** home page, for a project listed in one line rather than as a card: what it is and its result, in one sentence */
-  short?: string;
-  /** licence line of third-party images in the clip, shown under it */
-  credit?: string;
-}
-
 export interface SiteContent {
   lang: Lang;
   /** BCP 47 tag for <html lang> and number formatting */
   locale: string;
-  meta: { homeTitle: string; homeDescription: string; labTitle: string; labDescription: string; ogAlt: string };
+  meta: { homeTitle: string; homeDescription: string; ogAlt: string };
   ui: {
     skipToContent: string;
-    nav: { label: string; home: string; work: string; lab: string; cv: string; github: string; switchTo: string; switchLabel: string };
+    nav: { label: string; home: string; work: string; cv: string; github: string; switchTo: string; switchLabel: string };
     readCase: string;
     caseSoon: string;
     backToRun: string;
@@ -92,7 +77,7 @@ export interface SiteContent {
       role: string; team: string; period: string; organisation: string; stack: string;
       summary: string; problem: string; built: string; result: string;
       context: string; builtTitle: string; results: string; failed: string; credits: string; links: string; next: string;
-      nextLab: string;
+      allWork: string;
     };
     footer: { rights: string; built: string; contact: string };
   };
@@ -116,7 +101,7 @@ export interface SiteContent {
       /** the instrument panel behind ?perf=1 */
       perf: { title: string; frame: string; gpu: string; scale: string; level: string; splats: string; sort: string; long: string; device: string; none: string; auto: string; script: string; browser: string };
     };
-    waypoints: { hero: string; aist: string; tlse: string; usine: string; pfr: string; lab: string; work: string; contact: string };
+    waypoints: { hero: string; aist: string; tlse: string; usine: string; pfr: string; work: string; contact: string };
     /** one stage, as long as the other rooms: the detail is on the case-study page */
     aist: Room & {
       host: string;
@@ -134,20 +119,9 @@ export interface SiteContent {
     tlse: Room & { marquee: string; mine: string; team: string; also: string; demo: string; range: string; opening: string; selected: string };
     usine: Room & { status: string; text: string; note: string };
     pfr: Room & { mine: string; team: string; before: string; feedWall: string; feed: string; hmi: string; demo: string; robotAlt: string };
-    lab: { title: string; text: string; more: string; others: string };
     index: { title: string; text: string; rows: Record<CaseSlug, { when: string; name: string; line: string }>; room: string };
     contact: { title: string };
   };
   /** case studies; a slug without an entry here cannot be published */
   work: Partial<Record<CaseSlug, CaseStudy>>;
-  lab: {
-    kicker: string;
-    title: string;
-    intro: string;
-    /** said once, plainly */
-    disclosure: string;
-    labels: { shows: string; result: string; stack: string; extends: string };
-    projects: Partial<Record<SideName, SideCopy>>;
-    outro: string;
-  };
 }

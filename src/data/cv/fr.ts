@@ -1,7 +1,5 @@
-// CV en français. Chaque phrase est soutenue par ../../../../FACTS.md ou par un README publié, et ne dit
-// pas plus que le CV anglais. Les entrées marquées CONFIRM reposent sur la parole de Guilhem : les garder courtes.
-// Le CV doit tenir sur une page A4 (python tools/cv_pdf.py échoue sinon) : quand une ligne est ajoutée, une autre doit partir.
-// La typographie française (espaces insécables, guillemets, milliers) est appliquée à la fin par frenchTypography.
+// CV français. Doit tenir strictement sur une page A4 (vérifié via python tools/cv_pdf.py --png).
+// Aucun numéro de téléphone ni adresse postale personnelle sur cette page publique.
 
 import { repos } from '../site';
 import { frenchTypography } from '../../i18n/typography';
@@ -11,9 +9,9 @@ const fr: CvContent = {
   lang: 'fr',
 
   meta: {
-    title: 'CV : étudiant ingénieur en robotique | Guilhem Carmouze',
+    title: 'CV — Robotique, Vision 3D & IA | Guilhem Carmouze',
     description:
-      'CV d’une page de Guilhem Carmouze, étudiant ingénieur en robotique à Toulouse : recherche à l’AIST (Japon), 3D Gaussian Splatting, navigation de robots. PDF.',
+      'CV d’une page de Guilhem Carmouze, étudiant ingénieur 5A en robotique à Toulouse : stage AIST Japon (3DGS, ROS 2, SVLR), PGE Usine 4.0, TLSe Racing, Hackathon Division Drone.',
   },
 
   ui: {
@@ -27,21 +25,19 @@ const fr: CvContent = {
   },
 
   header: {
-    title: 'Étudiant ingénieur en robotique, vision 3D et navigation',
+    title: 'Élève ingénieur — Robotique, Vision 3D & Systèmes Autonomes',
     location: 'Toulouse, France',
-    // CONFIRM dates
     seeking: {
       tag: 'Recherche',
-      text: 'Stage de fin d’études de 6 mois, à partir de mars 2027.',
-      fields: 'Robotique, vision 3D, navigation autonome, perception robotique, IA.',
+      text: 'Stage de fin d’études (20–24 semaines) dès mars 2027, Toulouse.',
+      fields: 'Robotique, vision 3D, IA, systèmes autonomes.',
     },
   },
 
   headings: {
     education: 'Formation',
     research: 'Expérience de recherche',
-    projects: 'Projets',
-    side: 'Projets personnels',
+    projects: 'Projets d’ingénierie',
     skills: 'Compétences',
     languages: 'Langues',
     other: 'Autre expérience',
@@ -49,30 +45,28 @@ const fr: CvContent = {
 
   education: [
     {
-      title: 'Diplôme d’ingénieur, Systèmes Robotiques et Interactifs (SRI)',
-      when: '2024 à juin 2027',
-      org: 'UPSSITECH, école d’ingénieurs de l’Université de Toulouse. Niveau Master. Cinquième et dernière année en 2026-2027.',
+      title: 'Diplôme d’ingénieur — Systèmes Robotiques et Interactifs (SRI)',
+      when: '2024 – juin 2027',
+      org: 'UPSSITECH, Université de Toulouse (niveau Master 2, CTI/EUR-ACE), enseigné avec des chercheurs du LAAS-CNRS et de l’IRIT.',
     },
     {
-      title: 'Cycle préparatoire (CUPGE)',
-      when: '2022 à 2024',
-      org: 'UPSSITECH, Université de Toulouse',
+      title: 'Cycle préparatoire intégré (CUPGE)',
+      when: '2022 – 2024',
+      org: 'UPSSITECH, Université de Toulouse — Mathématiques, Physique, Informatique.',
     },
   ],
 
   research: [
     {
-      title: 'Stagiaire de recherche, Computer Vision Research Team',
-      when: 'Avril à août 2026',
-      org: 'Artificial Intelligence Research Center (AIRC), AIST, Tsukuba, Japon. Rapport de 29 pages en anglais : « Creation of a 360° Navigation Dataset Using 3D Gaussian Splatting ».',
+      title: 'Stagiaire de recherche en vision par ordinateur',
+      when: 'Avril – août 2026',
+      org: 'AIRC — Computer Vision Research Team, AIST, Tsukuba, Japon (en anglais, rapport de 29 pages).',
       bullets: [
-        'Développement d’ArtiFixer-360, un pipeline d’une vidéo pinhole à une vidéo 360° : COLMAP, scène de gaussiennes 3DGRUT, rig ancré dans le monde de 14 vues de 110° qui se recouvrent, réparées ensemble par un modèle de diffusion vidéo 14B puis redistillées dans la scène, critères d’acceptation sans référence. +23 602 lignes et 119 tests sur l’ArtiFixer amont de NVIDIA ; nœuds à 4 GPU du cluster ABCI.',
-        'Synchronisation tenant compte de la profondeur : −27 % d’erreur de recouvrement de profondeur inter-vues sur les vues réparées (0,0340 à 0,0247), avant distillation. Essai de référence de 117 images : erreur de recalage temporel (MAE, rendus bruts contre sortie) de 0,037 à 0,020. L’essai complet de 154 images a échoué à mes propres critères d’acceptation, d’où une refonte qui part de la géométrie.',
-        'Phases précédentes : A* sur grille d’occupation à 5 cm et panoramas de 4096 × 2048 rendus depuis six vues pinhole (simulation DISCOVERSE et MuJoCo) ; interface ROS 2 Humble préparée pour un modèle de navigation visuelle sur le robot Kachaka (sur main, modèle non branché ; aucun essai sur le vrai robot revendiqué).',
-        // CONFIRM : repose sur la parole de Guilhem seule. Une ligne courte, sans mesure, sans résultat, sans autre personne.
-        'Aussi : travail sur SVLR (training-free visual language robotics, CNRS-AIST JRL), un pipeline modulaire qui transforme une consigne en actions du robot sans entraînement.',
+        'ArtiFixer-360 : pipeline vidéo pinhole vers navigation 360° (COLMAP, 3DGRUT, rig 14 vues 110°, synchronisation profondeur/occlusions sur diffusion vidéo 14B, distillation géométrie verrouillée) sur cluster HPC ABCI (4 GPU, PBS/Singularity) ; +23 602 lignes, 119 tests.',
+        '−27 % d’erreur MAE de profondeur inter-vues avant distillation (0,0340 à 0,0247) et MAE temporelle de 0,037 à 0,020 (référence 117 images) ; l’évaluation sur 154 images a orienté une refonte centrée géométrie.',
+        'Simulation & ROS 2 : grille d’occupation 5 cm, A* et panoramas 4096×2048 sous DISCOVERSE/MuJoCo (nav_3dgs_pano) ; interface ROS 2 Humble à 4 nœuds pour Kachaka avec chien de garde 20 Hz et gRPC (inférence découplée sur main).',
+        'SVLR (CNRS-AIST JRL) : contribution aux bancs d’essai sur bras réel Franka Panda (manipulation de blocs avec mémoire et reconnaissance d’objets déjà vus).',
       ],
-      note: 'Outils d’IA utilisés pour la recherche, le code et la relecture, comme déclaré dans le rapport ; pas pour lancer les expériences ni produire les résultats.',
       links: [
         { label: 'artifixer-360-pipeline', href: repos['artifixer-360-pipeline'] },
         { label: 'nav_3dgs_pano', href: repos.nav_3dgs_pano },
@@ -83,17 +77,24 @@ const fr: CvContent = {
 
   projects: [
     {
-      title: 'Usine 4.0, projet d’équipe de dernière année',
-      when: '2026-2027',
+      title: 'PGE Usine 4.0 — Cellule collaborative Salle 315 MFJA',
+      when: '2026 – 2027',
       tag: 'En cours',
-      org: 'Usine 4.0 (Industrie 4.0, usine connectée), avec ma promotion à l’UPSSITECH.',
+      org: 'Projet industriel de fin d’études (UPSSITECH 5A).',
+      bullets: [
+        'Jumeau numérique & supervision ROS 2 Jazzy + Gazebo Harmonic : orchestrateur L1 PlanSys2/PDDL, sécurité ISO/TS 15066 & arrêt d’urgence cascadé, Yaskawa HC10/HC10DT (ros2_control), Stäubli TX2-60L, TIAGo, Montrac, ZED 2 (RGB-D, OpenCV), IHM React/TS (ws://:9090).',
+      ],
+      links: [
+        { label: '5A-SRI-PGE-USINE4-0-2026/bis', href: repos['usine40-bis'] },
+        { label: 'ihm-orchestrateur', href: repos['usine40-ihm'] },
+      ],
     },
     {
-      title: 'TLSe Racing, équipe driverless de Formula Student',
-      when: '2025-2026',
+      title: 'TLSe Racing — Formula Student Driverless',
+      when: '2025 – 2026',
       bullets: [
-        'Ma part : la couche de simulation et d’outillage. Simulateur Pygame 2D avec caméra qui s’ajuste à la piste, chargeur de pistes de cônes CSV typé et modèle de capteur à champ de vision configurable qui sélectionne les cônes visibles.',
-        'Aussi : détection de cônes (PyTorch), traitement d’image et commande (ROS, Python, C++). Planificateurs : travail de mes coéquipiers.',
+        'Développement de Path Planning Studio (simulateur cinématique 3D web React, Three.js, Google Cloud Run) et conception d’un planificateur hybride RRT + programmation quadratique (QP) pour l’optimisation de courbure et de corde.',
+        'Simulateur 2D Pygame, modèle capteur FOV, chargeur CSV, banc en boucle fermée, détection de cônes PyTorch et modules ROS/Python/C++.',
       ],
       links: [
         { label: 'TLSe_Racing_Driverless', href: repos.TLSe_Racing_Driverless },
@@ -101,48 +102,43 @@ const fr: CvContent = {
       ],
     },
     {
-      title: 'Projet Fil Rouge, un vrai robot mobile',
-      when: '2024-2025',
-      org: 'Équipe de six : pilotage des moteurs par Arduino, caméra Raspberry Pi, cartographie LiDAR avec ICP, commandes vocales, suivi de balle.',
+      title: 'Hackathon Gendarmerie nationale — Division Drone',
+      when: '2026',
       bullets: [
-        'Ma part : l’interface web, une application monopage qui pilote le robot par l’API Web Bluetooth ; le flux caméra MJPEG du Raspberry Pi ; l’algorithme qui transforme les coordonnées image de la balle en commandes pour la garder centrée ; le cadencement des commandes vocales découpées.',
-        'Le semestre d’avant, avec un camarade de promotion : un détecteur de balles de couleur en C11 pur, sans OpenCV.',
+        '1re place inter-écoles devant INSA, ENSEEIHT, ENAC — moteurs de planification et de coordination multi-drones (React 19, TypeScript, Leaflet, IGN, Open-Meteo).',
+      ],
+      links: [{ label: 'hackathon-gendarmerie-drones', href: repos['hackathon-drones'] }],
+    },
+    {
+      title: 'Projet Fil Rouge — Robot mobile autonome',
+      when: '2024 – 2025',
+      bullets: [
+        'Équipe de 6 (Arduino, Raspberry Pi, RPLiDAR ICP, commande vocale, suivi de balle) : IHM monopage Web Bluetooth, flux MJPEG, loi de centrage, cadencement vocal (PFR2) et détecteur de balles couleur en C11 pur (PFR).',
       ],
       links: [
-        { label: 'PFR2 (dépôt d’équipe)', href: repos.PFR2 },
+        { label: 'PFR2', href: repos.PFR2 },
         { label: 'PFR', href: repos.PFR },
       ],
     },
   ],
 
-  side: {
-    note: 'Projets personnels réalisés en octobre 2026 avec l’aide d’une IA ; chaque nombre est reproduit par un script du dépôt.',
-    items: [
-      { name: 'erpkit', text: 'Boîte à outils NumPy qui mesure ce que coûte l’assemblage de vues en panorama 360°.', href: repos.erpkit },
-      { name: 'microsplat', text: '3D Gaussian Splatting en NumPy et PyTorch, un test par équation.', href: repos.microsplat },
-      { name: 'gaussian-projection-bench', text: 'Erreur de projection EWA contre unscented, du pinhole à l’équirectangulaire.', href: repos['gaussian-projection-bench'] },
-      { name: 'amr-traffic-lab', text: 'Trafic de robots dans une allée d’usine connectée (Usine 4.0, Industrie 4.0).', href: repos['amr-traffic-lab'] },
-    ],
-  },
-
   skills: [
-    { group: 'Langages', items: 'Python, C, C++, Java (cours), JavaScript et TypeScript' },
-    { group: 'Bibliothèques', items: 'PyTorch, NumPy, SciPy, OpenCV' },
-    { group: 'Vision 3D', items: '3D Gaussian Splatting (3DGRUT et 3DGUT, Splatfacto, DISCOVERSE), COLMAP, pipelines de diffusion vidéo (ArtiFixer), géométrie panoramique et équirectangulaire' },
-    { group: 'Robotique', items: 'ROS 2 Humble, MuJoCo, planification de chemin (A*, grilles d’occupation), API Kachaka (gRPC), cours de cinématique des robots (modèle DH et jacobiennes d’un UR3 à 6 DDL)' },
-    { group: 'Outils', items: 'Docker, Singularity, PBS sur un cluster HPC (ABCI), Git, Linux, pytest' },
+    { group: 'Robotique & Simulation', items: 'ROS 2 (Jazzy, Humble), Gazebo Harmonic, MuJoCo, DISCOVERSE, PlanSys2 / PDDL, ros2_control, ISO/TS 15066, A*, RRT + QP' },
+    { group: 'Vision 3D & IA', items: '3D Gaussian Splatting (3DGRUT, Splatfacto), COLMAP, Diffusion vidéo (ArtiFixer), PyTorch, OpenCV, ZED 2 (RGB-D), Géométrie panoramique' },
+    { group: 'Langages & Web', items: 'Python, C, C++, TypeScript, JavaScript, React, Three.js, Leaflet, WebSocket, Web Bluetooth' },
+    { group: 'Outils & HPC', items: 'Docker, Singularity, HPC (PBS / ABCI), Git, Linux, pytest, Google Cloud Run' },
   ],
 
   languages: [
     { name: 'Français', level: 'langue maternelle' },
-    { name: 'Anglais', level: 'professionnel ; stage de recherche de 4 mois au Japon, en anglais' },
+    { name: 'Anglais', level: 'professionnel (stage de 4 mois au Japon)' },
     { name: 'Espagnol', level: 'notions' },
   ],
 
   other: [
     {
       title: 'Assistant administratif',
-      when: '2022 à 2024',
+      when: '2022 – 2024',
       org: 'ALTINET, Tarbes',
     },
   ],

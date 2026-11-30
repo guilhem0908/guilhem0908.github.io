@@ -108,11 +108,7 @@
 .cv-skills dt { font-size: 0.78em; font-stretch: 78%; font-weight: 740; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); line-height: 1.3; }
 .cv-skills dd { margin: 0; }
 
-.cv-sideprojects { margin-top: 0.55em; display: grid; gap: 0.5em; }
-.cv-sideprojects li { display: grid; }
-.cv-sideprojects__name { font-weight: 700; justify-self: start; }
-
-.cv-langs { display: grid; gap: 0.2em; }
+.cv-langs { display: grid; gap: 0.25em; }
 .cv-langs strong { font-weight: 700; margin-right: 0.15em; }
 
 .cv-side .cv-entry__head { flex-direction: column; gap: 0; }
@@ -138,7 +134,7 @@
   .cv-sec + .cv-sec { margin-top: 1.9rem; }
   .cv-h { font-size: 0.8rem; }
   .cv-side { margin-top: 1.9rem; }
-  .cv-list li, .cv-skills dd, .cv-sideprojects li, .cv-langs li, .cv-entry__org { font-size: 0.98rem; }
+  .cv-list li, .cv-skills dd, .cv-langs li, .cv-entry__org { font-size: 0.98rem; }
 }
 
 /* --------------------------------------------------------------- print */

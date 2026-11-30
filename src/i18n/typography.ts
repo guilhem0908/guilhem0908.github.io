@@ -38,7 +38,7 @@ const rules: [RegExp, Replacer][] = [
   [/(?<=\d) (?=[×→/°]|[\p{L}])/gu, NBSP],
   [/(?<=[×→/]) (?=\d)/g, NBSP],
   // a word and its number
-  [/\b(Usine|ROS|Phase|Partie|Bootstrap|HY-World|UR|SRI) (?=\d)/g, `$1${NBSP}`],
+  [/\b(Usine|ROS|Phase|Partie|Bootstrap|HY-World|UR|SRI|ZED|React|TP) (?=\d)/g, `$1${NBSP}`],
   // dates
   [new RegExp(`(?<=\\b\\d{1,2}) (?=(?:${MONTHS})\\b)`, 'g'), NBSP],
   [new RegExp(`(?<=\\b(?:${MONTHS})) (?=\\d{4}\\b)`, 'g'), NBSP],

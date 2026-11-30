@@ -6,8 +6,8 @@ Portfolio of Guilhem Carmouze, final-year robotics engineering student (3D Gauss
 The home page is a navigation run through a radiance field: a building of procedural 3D
 Gaussians is generated in the browser, an occupancy grid is sliced from it, an A* path is planned
 on that grid, and the scroll bar drives a camera along the path, one project per room. The other
-pages are static documents: case studies, the lab (side projects) and a one-page CV with its PDF.
-French mirrors English (`/fr/`) once its content files exist.
+pages are static documents: five case studies and a one-page CV with its PDF.
+French mirrors English (`/fr/`) via `src/data/fr.ts` and `src/data/cv/fr.ts`.
 
 Built with Astro 7 (static output), TypeScript, three.js with a hand-written Gaussian splat
 rasteriser, GSAP and Lenis. No runtime CDN, no analytics, no external embed. The design system is
@@ -38,14 +38,14 @@ no `base` path. CI does not run Python: the CV PDFs and the share image are comm
 
 | Path | What |
 |---|---|
-| `src/data/en.ts` | Every sentence of the home page, the case studies and the lab (shape in `src/data/types.ts`) |
-| `src/data/cv/en.ts` | Every sentence of the CV (shape in `src/data/cv/types.ts`) |
+| `src/data/en.ts` | Copy for the home page and case studies (shape in `src/data/types.ts`) |
+| `src/data/cv/en.ts` | Copy for the CV (shape in `src/data/cv/types.ts`) |
 | `src/data/shell.ts` | Structured-data copy and the 404 page |
 | `src/data/site.ts` | Facts, links, the media manifest and the page switches |
 | `src/i18n/routes.ts` | The site map: paths per language, which pages exist, hreflang alternates |
 | `src/layouts/Base.astro` | Document shell shared by every page |
 | `src/components/Seo.astro` | Title, description, canonical, hreflang, Open Graph, Twitter, icons, JSON-LD |
-| `src/views/` | `HomeView` (the run), `CaseStudyView`, `LabView`, `CvView` |
+| `src/views/` | `HomeView` (the run), `CaseStudyView`, `CvView` |
 | `src/pages/` | Thin route files (English at the root, other languages under `[lang]/`), `404.astro`, `robots.txt.ts` |
 | `src/world/`, `src/scripts/main.ts` | The world: scene generator, planner, splat shaders, traffic, room culling (`layout.ts`), quality governor (`quality.ts`), frame recorder (`perf.ts`); the scroll director |
 | `src/styles/` | `global.css` (tokens, type), `home.css`, `page.css`, `cv.css`, `notfound.css` |
@@ -55,22 +55,12 @@ no `base` path. CI does not run Python: the CV PDFs and the share image are comm
 
 ## Adding content
 
-- **A case study.** Write it under `work['<slug>']` in `src/data/en.ts`, then set `ready: true`
-  for that slug in `caseStudies` in `src/data/site.ts`. The page, the button in its room on the
-  home page, the link in the project index and the "next project" chain appear together.
-- **A side project.** List it in `src/data/site.ts` with `published: true`, a repository, a visual
-  and a stack, add its name to `SIDE_NAMES`, then add its copy under `lab.projects` in `en.ts` and `fr.ts`.
-  The home page shows the entries marked `card: true` as cards with their clip and the others as
-  one line each (`short` in their copy). A project whose repository is not public yet is not named
-  in this repository: add it only when it is public.
-- **French.** `src/data/fr.ts` (type `SiteContent`) and `src/data/cv/fr.ts` (type `CvContent`) are
-  written. Their presence generates `/fr/`, `/fr/projets/<slug>/`, `/fr/labo/` and `/fr/cv/`, the
-  `hreflang` links and the language switch. Both files are written with ordinary spaces and end with
-  `frenchTypography(...)` (`src/i18n/typography.ts`), which inserts the no-break spaces before `: ; ? ! %`,
-  inside guillemets and in numbers (`3 473 858`, `4 m`, `Usine 4.0`). The decimal comma is typed in
-  the copy (`0,037`); the live readouts of the run take their decimal sign from the page language.
-  A new case study or lab project goes into both `en.ts` and `fr.ts`, with the same numbers.
-  A third language needs a key in `SEGMENTS` (`src/i18n/routes.ts`), `LANGS` (`site.ts`) and `shell.ts`.
+- **A case study.** Write it under `work['<slug>']` in `src/data/en.ts` and `src/data/fr.ts`, then set `ready: true`
+  for that slug in `caseStudies` in `src/data/site.ts`. The page, the link in the project index and
+  the "next project" chain appear together.
+- **French.** `src/data/fr.ts` (type `SiteContent`) and `src/data/cv/fr.ts` (type `CvContent`) generate
+  `/fr/`, `/fr/projets/<slug>/` and `/fr/cv/`, the `hreflang` links and the language switch. Both files
+  are written with ordinary spaces and end with `frenchTypography(...)` (`src/i18n/typography.ts`).
 - **The CV.** Edit `src/data/cv/en.ts`. The CV has to fit one A4 page, and the PDF script fails
   when it does not. Then regenerate the PDF (below).
 
@@ -154,8 +144,7 @@ of those rooms is a render or a model output.
   [three.js](https://threejs.org) (MIT), [Lenis](https://lenis.darkroom.engineering) (MIT),
   [GSAP](https://gsap.com) (GreenSock standard "no charge" licence).
 - Development tools only, not shipped: Playwright, Pillow, pypdf, pypdfium2.
-- Real media: the figures, panoramas and clips come from the repositories linked on the site and
-  from the team recordings of Projet Fil Rouge ([PFR2, the team repository](https://github.com/waliwassim/PFR2));
-  each page says what a figure shows and where it comes from. ArtiFixer-360 is a derivative of
-  NVIDIA's ArtiFixer (Apache-2.0). The side projects were built in October 2026 with AI
-  assistance, as the lab page says.
+- Real media: screenshots, panoramas and clips come from the repositories linked on the site and
+  from the team recordings of Projet Fil Rouge ([PFR2](https://github.com/waliwassim/PFR2)) and
+  PGE Usine 4.0 ([5A-SRI-PGE-USINE4-0-2026/bis](https://github.com/5A-SRI-PGE-USINE4-0-2026/bis)).
+  ArtiFixer-360 is a derivative of NVIDIA's ArtiFixer (Apache-2.0).

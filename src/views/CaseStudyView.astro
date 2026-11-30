@@ -33,6 +33,8 @@ const sections: [string, string, typeof c.context][] = [
   ['failed', L.failed, c.failed],
   ['credits', L.credits, c.credits],
 ];
+const backHref = cfg.room ? `${href(lang, 'home')}#${cfg.room}` : `${href(lang, 'home')}#work`;
+const backLabel = cfg.room ? t.ui.backToRun : L.allWork;
 ---
 
 <Base lang={lang} kind="work" slug={slug} title={c.metaTitle} description={c.metaDescription}>
@@ -103,9 +105,9 @@ const sections: [string, string, typeof c.context][] = [
       {next && nextCopy ? (
         <a class="nextlink d-l" href={href(lang, 'work', next)} data-case={next}>{nextCopy.title}</a>
       ) : (
-        <a class="nextlink d-l" href={href(lang, 'lab')}>{L.nextLab}</a>
+        <a class="nextlink d-l" href={`${href(lang, 'home')}#work`}>{L.allWork}</a>
       )}
-      <p><a class="lnk" href={`${href(lang, 'home')}#${cfg.room}`}>{t.ui.backToRun}</a></p>
+      <p><a class="lnk" href={backHref}>{backLabel}</a></p>
     </nav>
   </article>
   <script src="../scripts/page.ts"></script>

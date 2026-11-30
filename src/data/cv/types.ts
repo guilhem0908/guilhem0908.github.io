@@ -45,12 +45,10 @@ export interface CvContent {
     location: string;
     seeking: { tag: string; text: string; fields: string };
   };
-  headings: { education: string; research: string; projects: string; side: string; skills: string; languages: string; other: string };
+  headings: { education: string; research: string; projects: string; skills: string; languages: string; other: string };
   education: CvEntry[];
   research: CvEntry[];
   projects: CvEntry[];
-  /** side projects: one line each, under a heading and a one-sentence disclosure */
-  side: { note: string; items: { name: string; text: string; href: string }[] };
   skills: { group: string; items: string }[];
   languages: { name: string; level: string }[];
   other: CvEntry[];
