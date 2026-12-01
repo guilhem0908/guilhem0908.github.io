@@ -61,7 +61,7 @@ const en: CvContent = {
       when: 'April – August 2026',
       org: 'AIRC — Computer Vision Research Team, AIST, Tsukuba, Japan (English).',
       bullets: [
-        'ArtiFixer-360: 14-view 3DGS-to-360° video diffusion pipeline on ABCI HPC (4 GPU, PBS/Singularity); -27% depth MAE (0.0340 to 0.0247), 119 tests.',
+        'ArtiFixer-360: 14-view 3DGS-to-360° video diffusion pipeline on ABCI HPC (4 GPU, PBS/Singularity); -27% cross-view depth error, 119 tests.',
         'Simulation & ROS 2: DISCOVERSE/MuJoCo 360° (A*, 4K panoramas) and 4-node ROS 2 Humble Kachaka interface (20 Hz watchdog, gRPC).',
         'SVLR benchmarks (CNRS-AIST JRL): visual block manipulation and object recognition on a real Franka Panda arm.',
       ],

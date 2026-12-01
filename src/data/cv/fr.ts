@@ -62,7 +62,7 @@ const fr: CvContent = {
       when: 'Avril – août 2026',
       org: 'AIRC — Computer Vision Research Team, AIST, Tsukuba, Japon (en anglais).',
       bullets: [
-        'ArtiFixer-360 : pipeline 14 vues 3DGS vers 360° sur HPC ABCI (4 GPU, PBS/Singularity) ; −27 % erreur profondeur (0,0340 à 0,0247), 119 tests.',
+        'ArtiFixer-360 : pipeline 14 vues 3DGS vers 360° sur HPC ABCI (4 GPU, PBS/Singularity) ; −27 % d’erreur inter-vues, 119 tests.',
         'Simulation & ROS 2 : DISCOVERSE/MuJoCo 360° (A*, panoramas 4K) et interface ROS 2 Humble Kachaka (watchdog 20 Hz, gRPC).',
         'Benchmarks SVLR (CNRS-AIST JRL) : manipulation visuelle et reconnaissance d’objets sur bras réel Franka Panda.',
       ],
